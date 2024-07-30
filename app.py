@@ -1,6 +1,9 @@
 import dash,os
 from database import *
 from functions import *
+
+from ALGEMEEN.wachtwoorden import get_credentials
+
 # version check
 try:
 
@@ -72,6 +75,7 @@ app.layout = mainLayout
 
 register_callbacks(app)
 
+creds = get_credentials('userManagementTool')
 
 
 
@@ -80,9 +84,9 @@ try:
         debug = True
     else:
 
-        import keyring, dash_auth
-        username = 'bedrijfsbureau'
-        password = keyring.get_password('dashScript', username)
+        import dash_auth
+        username = creds['username']
+        password = creds['password']
         VALID_USERNAME_PASSWORD_PAIRS = {username: password}
 
         debug = False 
@@ -92,15 +96,16 @@ try:
 except:
     import keyring, dash_auth
 
-    username = 'bedrijfsbureau'
-    password = keyring.get_password('dashScript', username)
+    username = creds['username']
+    password = creds['password']
     VALID_USERNAME_PASSWORD_PAIRS = {username: password}
     debug = False 
     auth = dash_auth.BasicAuth(
         app,
         VALID_USERNAME_PASSWORD_PAIRS)
-
-context = ('domain.crt','domain.key')
+    
+context = ('robotserver.noordoostpolder.nl.crt', 'robotserver.noordoostpolder.nl.key')
+# context = ('domain.crt','domain.key')
 if debug:
     if __name__ == '__main__':
         app.run_server(debug=True,host='localhost', port=8050)

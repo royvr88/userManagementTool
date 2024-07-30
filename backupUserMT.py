@@ -7,7 +7,8 @@ from datetime import datetime
 import keyring
 import time
 import sqlite3
-from generalSnippets.databases import connect_CREF, write_to_DB
+from ETL.databases import write_to_DB
+
 from database import *
 
 
@@ -15,8 +16,7 @@ from database import *
 tables = ['users','rtfunctions','rtapps','apps','functions','functionmatrix']
 
 
-# Engine definieren
-engine = connect_CREF()
+
 
 # Itereren door tabellen lijst, en elke tabel wegschrijven naar database
 for i in tables:
@@ -37,4 +37,4 @@ for i in tables:
             t['dd_eind'] = t['dd_eind'].astype(str)
         except:
             pass
-    write_to_DB(dest, engine, 'CREF', t, ifexists='replace')
+    write_to_DB(dest, 'CREF', t, ifexists='replace')
