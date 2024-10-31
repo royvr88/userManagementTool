@@ -4,6 +4,10 @@ from functions import *
 
 from ALGEMEEN.wachtwoorden import get_credentials
 
+import ssl
+
+
+
 # version check
 try:
 
@@ -104,8 +108,12 @@ except:
         app,
         VALID_USERNAME_PASSWORD_PAIRS)
     
-context = ('robotserver.noordoostpolder.nl.crt', 'robotserver.noordoostpolder.nl.key')
-# context = ('domain.crt','domain.key')
+
+ssl_passphrase = get_credentials('SSL passphrase')['password']
+
+context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+context.load_cert_chain('robotserver.noordoostpolder.nl.crt', 'robotserver.noordoostpolder.nl.key', ssl_passphrase)
+
 if debug:
     if __name__ == '__main__':
         app.run_server(debug=True,host='localhost', port=8050)
