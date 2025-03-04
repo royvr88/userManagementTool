@@ -657,7 +657,9 @@ def readTables():
     allTables['users'] = allTables['users'].merge(allTables['functions'][(allTables['functions']['dd_eind'].isnull()) & (allTables['functions']['sts_rec']==1)], on='id_user', how='left')
     allTables['users'] = allTables['users'].merge(allTables['rtfunctions'], left_on='id_function',right_on='id_function', how='left')
 
-    allTables['usersGUI'] = allTables['users'][['id_user','AD gebruikersnaam','Volledige naam','Voornaam','Voorvoegsels','Achternaam','Emailadres','id_function','function']].rename(columns={'function':'Functie'})
+    allTables['usersGUI'] = allTables['users'][['id_user','AD gebruikersnaam','Volledige naam','Voornaam','Voorvoegsels','Achternaam','Emailadres','id_function','function', 'Begindatum', 'Einddatum']].rename(columns={'function':'Functie'})
+    allTables['usersGUI']['Begindatum'] = allTables['usersGUI']['Begindatum'].apply(lambda x: db_to_dateTime(x) if not pd.isna(x) else (x))
+    allTables['usersGUI']['Einddatum'] = allTables['usersGUI']['Einddatum'].apply(lambda x: db_to_dateTime(x) if not pd.isna(x) else (x))
 
     # alle data in 1 DF
     functies = allTables['functions'].merge(allTables['rtfunctions'], on= 'id_function').rename(columns = {
@@ -685,7 +687,7 @@ def readTables():
 
     return allTables
 
-
+ 
 def usersPerApp(appID,functionID, userID):
 
 
@@ -702,13 +704,10 @@ def usersPerApp(appID,functionID, userID):
     if userID == [''] or userID == [] or userID == None:
         userID = t['users']['id_user'].fillna('').values.tolist()
 
-    toReturn = t['usersGUI'][t['usersGUI']['id_user'].isin(userID)].merge(t['apps'][t['apps']['id_app'].isin(appID)], on='id_user').merge(t['rtapps'],on ='id_app',  how='left').merge(t['functions'][(t['functions']['id_function'].isin(functionID)) & (t['functions']['sts_rec']==1)], on=['id_user','id_function'], how='left')[['id_user','Applicatie','Voornaam','Voorvoegsels','Achternaam','Volledige naam','Emailadres','Functie', 'AD gebruikersnaam']]
-    toReturn = toReturn.rename(columns = {
-        'id_user': 'ID gebruiker',
+    toReturn = t['usersGUI'][t['usersGUI']['id_user'].isin(userID)].merge(t['apps'][t['apps']['id_app'].isin(appID)], on='id_user').merge(t['rtapps'],on ='id_app',  how='left').merge(t['functions'][(t['functions']['id_function'].isin(functionID)) & (t['functions']['sts_rec']==1)], on=['id_user','id_function'], how='left')[['Applicatie','Volledige naam','Begindatum', 'Einddatum', 'Emailadres','Functie', 'AD gebruikersnaam']]
 
-
-
-    })
+    toReturn['Begindatum'] = toReturn['Begindatum'].dt.date
+    toReturn['Einddatum'] = toReturn['Einddatum'].dt.date    
     return toReturn
 
 
