@@ -77,7 +77,7 @@ def mainLayout():
                 ]
                 
             ), 
-        html.Button('Refresh', id='refreshBtn', n_clicks=0),
+        html.Button('Refresh', id='refreshBtn', n_clicks=0, style={'display':'none'}),
 
         dcc.Tabs(
             style=tabs_styles,
@@ -240,7 +240,7 @@ def mainLayout():
                                         ]
                                     ),                            
                                     html.Div(
-
+                                        style={'display':'none'},
                                         children = [
                                             html.Div(
                                                 style={'display':'inline-block',
