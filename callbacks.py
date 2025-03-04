@@ -774,11 +774,12 @@ Veel succes en werkplezier toegewenst!
                 data=functions.to_dict("records"),
                 columns=[{"name": i, "id": i} for i in functions.columns],
                 filter_action="native",
+                filter_options={'case': 'insensitive', 'placeholder_text':'Filter'},
                 sort_action="native",
-                sort_mode='multi',                   
+                sort_mode='multi',
                 style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
-                style_filter={'backgroundColor': 'black'}, 
-                style_header={'backgroundColor': 'black'},
+                style_filter={'backgroundColor': '#919191', 'color': 'white'}, 
+                style_header={'backgroundColor': '#272b30', 'color': 'white'},
                 style_cell={'backgroundColor': '#303230', 'color': 'white'}
                 )   
 
@@ -786,11 +787,12 @@ Veel succes en werkplezier toegewenst!
                 data=apps.to_dict("records"),
                 columns=[{"name": i, "id": i} for i in apps.columns],
                 filter_action="native",
+                filter_options={'case': 'insensitive', 'placeholder_text':'Filter'},
                 sort_action="native",
-                sort_mode='multi',                   
+                sort_mode='multi',
                 style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
-                style_filter={'backgroundColor': 'black'}, 
-                style_header={'backgroundColor': 'black'},
+                style_filter={'backgroundColor': '#919191', 'color': 'white'}, 
+                style_header={'backgroundColor': '#272b30', 'color': 'white'},
                 style_cell={'backgroundColor': '#303230', 'color': 'white'}
                 )        
 
