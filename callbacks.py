@@ -744,16 +744,17 @@ Veel succes en werkplezier toegewenst!
         df = usersPerApp(appChooserDropdown, functionChooserDropdown, userChooserDropdown)
         
         table = dash_table.DataTable(
-                data=df.to_dict("records"),
-                columns=[{"name": i, "id": i} for i in df.columns],
-                filter_action="native",
-                sort_action="native",
-                sort_mode='multi',                
-                style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
-                style_filter={'backgroundColor': 'black'}, 
-                style_header={'backgroundColor': 'black'},
-                style_cell={'backgroundColor': '#303230', 'color': 'white'}
-                )
+            data=df.to_dict("records"),
+            columns=[{"name": i, "id": i} for i in df.columns],
+            filter_action="native",
+            filter_options={'case': 'insensitive', 'placeholder_text':'Filter'},
+            sort_action="native",
+            sort_mode='multi',
+            style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
+            style_filter={'backgroundColor': '#919191', 'color': 'white'}, 
+            style_header={'backgroundColor': '#272b30', 'color': 'white'},
+            style_cell={'backgroundColor': '#303230', 'color': 'white'}
+        )
 
         if appChangerChooserDropdown == []:
             appsChosen = t['rtapps']['id_app'].values.tolist()+ ['']
