@@ -191,7 +191,7 @@ def addFunction(function, sts_rec=1):
         print(e)
         return e
 
-def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = ''):
+def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instructie = ''):
     import uuid 
     if toelichting == None:
         toelichting = ''
@@ -210,7 +210,8 @@ def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = ''):
             str(sts_rec) + "','"+\
             toelichting +"','"+\
             url+"','"+\
-            sso+"');"
+            sso+"','"+\
+            url_instructie+"');"
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         conn.commit()
@@ -321,7 +322,7 @@ def addUser(voornaam, voorvoegsel, achternaam, email, aduser, topdesk_in, topdes
         return e
 
 
-def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = ''):
+def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '', url_instructie = ''):
     if sso in [[],'']:
         sso = '9'
     else:
@@ -352,6 +353,7 @@ def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '')
                 ", toelichting = " + d(toelichting) +\
                 ", url = " + d(url) +\
                 ", sso = " + sso +\
+                ", url_instructie = " + d(url_instructie) +\
                 " where id_app = " + d(id_app) + ";"
 
     conn = create_connection()
@@ -402,8 +404,9 @@ def changeUserMeta(id_user, voornaam, voorvoegsels, achternaam, email, aduser, t
                                     ",dd_begin = " + d(dd_begin) +\
                                         ",dd_eind = " + d(dd_eind) +\
                                             ", id_manager = " + d(id_manager) +\
-                                                ", sts_rec =" + d(sts_rec) +\
-                                                    " where id_user = " + d(id_user) +";"
+                                                ", toelichting = " + d(toelichting) +\
+                                                    ", sts_rec =" + d(sts_rec) +\
+                                                        " where id_user = " + d(id_user) +";"
 
 
     conn = create_connection()
@@ -657,7 +660,9 @@ def readTables():
     allTables['users'] = allTables['users'].merge(allTables['functions'][(allTables['functions']['dd_eind'].isnull()) & (allTables['functions']['sts_rec']==1)], on='id_user', how='left')
     allTables['users'] = allTables['users'].merge(allTables['rtfunctions'], left_on='id_function',right_on='id_function', how='left')
 
-    allTables['usersGUI'] = allTables['users'][['id_user','AD gebruikersnaam','Volledige naam','Voornaam','Voorvoegsels','Achternaam','Emailadres','id_function','function']].rename(columns={'function':'Functie'})
+    allTables['usersGUI'] = allTables['users'][['id_user','AD gebruikersnaam','Volledige naam','Voornaam','Voorvoegsels','Achternaam','Emailadres','id_function','function', 'Begindatum', 'Einddatum']].rename(columns={'function':'Functie'})
+    allTables['usersGUI']['Begindatum'] = allTables['usersGUI']['Begindatum'].apply(lambda x: db_to_dateTime(x) if not pd.isna(x) else (x))
+    allTables['usersGUI']['Einddatum'] = allTables['usersGUI']['Einddatum'].apply(lambda x: db_to_dateTime(x) if not pd.isna(x) else (x))
 
     # alle data in 1 DF
     functies = allTables['functions'].merge(allTables['rtfunctions'], on= 'id_function').rename(columns = {
@@ -685,7 +690,7 @@ def readTables():
 
     return allTables
 
-
+ 
 def usersPerApp(appID,functionID, userID):
 
 
@@ -702,13 +707,10 @@ def usersPerApp(appID,functionID, userID):
     if userID == [''] or userID == [] or userID == None:
         userID = t['users']['id_user'].fillna('').values.tolist()
 
-    toReturn = t['usersGUI'][t['usersGUI']['id_user'].isin(userID)].merge(t['apps'][t['apps']['id_app'].isin(appID)], on='id_user').merge(t['rtapps'],on ='id_app',  how='left').merge(t['functions'][(t['functions']['id_function'].isin(functionID)) & (t['functions']['sts_rec']==1)], on=['id_user','id_function'], how='left')[['id_user','Applicatie','Voornaam','Voorvoegsels','Achternaam','Volledige naam','Emailadres','Functie', 'AD gebruikersnaam']]
-    toReturn = toReturn.rename(columns = {
-        'id_user': 'ID gebruiker',
+    toReturn = t['usersGUI'][t['usersGUI']['id_user'].isin(userID)].merge(t['apps'][t['apps']['id_app'].isin(appID)], on='id_user').merge(t['rtapps'],on ='id_app',  how='left').merge(t['functions'][(t['functions']['id_function'].isin(functionID)) & (t['functions']['sts_rec']==1)], on=['id_user','id_function'], how='left')[['Applicatie','Volledige naam','Begindatum', 'Einddatum', 'Emailadres','Functie', 'AD gebruikersnaam']]
 
-
-
-    })
+    toReturn['Begindatum'] = toReturn['Begindatum'].dt.date
+    toReturn['Einddatum'] = toReturn['Einddatum'].dt.date    
     return toReturn
 
 

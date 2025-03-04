@@ -77,7 +77,7 @@ def mainLayout():
                 ]
                 
             ), 
-        html.Button('Refresh', id='refreshBtn', n_clicks=0),
+        html.Button('Refresh', id='refreshBtn', n_clicks=0, style={'display':'none'}),
 
         dcc.Tabs(
             style=tabs_styles,
@@ -240,7 +240,7 @@ def mainLayout():
                                         ]
                                     ),                            
                                     html.Div(
-
+                                        style={'display':'none'},
                                         children = [
                                             html.Div(
                                                 style={'display':'inline-block',
@@ -868,7 +868,26 @@ def mainLayout():
                                                 ]
                                             ),
                                         ]
-                                    ),                    
+                                    ),       
+                                    html.Div(
+                                        children = [
+                                            html.Div(
+                                                style = {'display':'inline-block','width': '10%'},
+                                                children = ['URL instructiedocument']
+
+
+                                            ),
+                                            html.Div(
+                                                style = {'display':'inline-block'},
+                                                children = [
+                                                    dcc.Input(
+                                                        style = {'width':'400px'},
+                                                        id='newAppUrlInstructie'
+                                                    )
+                                                ]
+                                            ),
+                                        ]
+                                    ),                                                  
                                     html.Div(
                                         children = [
                                             html.Div(
@@ -985,6 +1004,25 @@ def mainLayout():
                                         children = [
                                             html.Div(
                                                 style = {'display':'inline-block','width': '10%'},
+                                                children = ['URL instructiedocument']
+
+
+                                            ),
+                                            html.Div(
+                                                style = {'display':'inline-block'},
+                                                children = [
+                                                    dcc.Input(
+                                                        style = {'width':'400px'},
+                                                        id='appUrlInstructie'
+                                                    )
+                                                ]
+                                            ),
+                                        ]
+                                    ),  
+                                    html.Div(
+                                        children = [
+                                            html.Div(
+                                                style = {'display':'inline-block','width': '10%'},
                                                 children = ['URL']
 
 
@@ -999,7 +1037,7 @@ def mainLayout():
                                                 ]
                                             ),
                                         ]
-                                    ),                                    
+                                    ),                                                                        
                                     html.Button(
                                         'Wijzigingen opslaan',
                                         id = 'saveAppMetaBtn',

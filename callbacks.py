@@ -744,16 +744,17 @@ Veel succes en werkplezier toegewenst!
         df = usersPerApp(appChooserDropdown, functionChooserDropdown, userChooserDropdown)
         
         table = dash_table.DataTable(
-                data=df.to_dict("records"),
-                columns=[{"name": i, "id": i} for i in df.columns],
-                filter_action="native",
-                sort_action="native",
-                sort_mode='multi',                
-                style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
-                style_filter={'backgroundColor': 'black'}, 
-                style_header={'backgroundColor': 'black'},
-                style_cell={'backgroundColor': '#303230', 'color': 'white'}
-                )
+            data=df.to_dict("records"),
+            columns=[{"name": i, "id": i} for i in df.columns],
+            filter_action="native",
+            filter_options={'case': 'insensitive', 'placeholder_text':'Filter'},
+            sort_action="native",
+            sort_mode='multi',
+            style_table={"width": "100%", "align": 'center', 'overflowX':'scroll'},
+            style_filter={'backgroundColor': '#919191', 'color': 'white'}, 
+            style_header={'backgroundColor': '#272b30', 'color': 'white'},
+            style_cell={'backgroundColor': '#303230', 'color': 'white'}
+        )
 
         if appChangerChooserDropdown == []:
             appsChosen = t['rtapps']['id_app'].values.tolist()+ ['']
@@ -904,6 +905,7 @@ Veel succes en werkplezier toegewenst!
             Output('changeAppToelichting','value'),
             Output('changeAppUrl','value'),
             Output('appSSO','value'),
+            Output('appUrlInstructie', 'value'),
 
         ],
         [
@@ -922,6 +924,8 @@ Veel succes en werkplezier toegewenst!
         changeAppToelichting_r = no_update
         changeAppUrl_r = no_update
         appSSO_r = no_update
+        appUrlInstructie_r = no_update
+        
 
 
         t = readTables()
@@ -941,7 +945,7 @@ Veel succes en werkplezier toegewenst!
             changeAppName_r = aData['Applicatie'][0]
             changeAppToelichting_r = aData['toelichting'][0]
             changeAppUrl_r = aData['url'][0]
-
+            appUrlInstructie_r = aData['url_instructie'][0]
 
             changeAppDivStyle_r = cssStyles['block']
             changeAppTitleDivStyle_r = {'display':'block'}
@@ -969,6 +973,7 @@ Veel succes en werkplezier toegewenst!
             changeAppToelichting_r,
             changeAppUrl_r,
             appSSO_r,
+            appUrlInstructie_r,
             
 
         ]
@@ -1049,12 +1054,13 @@ Veel succes en werkplezier toegewenst!
             Input('changeAppToelichting','value'),
             Input('changeAppUrl','value'),
             Input('appSSO','value'),
+            Input('appUrlInstructie','value'),
 
 
         ]
     )
 
-    def fu(saveAppMetaBtn, appDeleted, changeAppName, chosenApp, resetSaveAppOutputTimer, disabled, changeAppToelichting, changeAppUrl, appSSO):
+    def fu(saveAppMetaBtn, appDeleted, changeAppName, chosenApp, resetSaveAppOutputTimer, disabled, changeAppToelichting, changeAppUrl, appSSO, appUrlInstructie,):
         saveAppMetaOutput_r = no_update 
         saveAppMetaBtn_r = 0
         resetSaveAppOutputTimerDisabled_r = no_update
@@ -1066,7 +1072,7 @@ Veel succes en werkplezier toegewenst!
 
             resetSaveAppOutputTimerDisabled_r = False
             
-            o = changeAppMeta(chosenApp, changeAppName, appDeleted, toelichting = changeAppToelichting, url = changeAppUrl, sso = appSSO)
+            o = changeAppMeta(chosenApp, changeAppName, appDeleted, toelichting = changeAppToelichting, url = changeAppUrl, sso = appSSO, url_instructie=appUrlInstructie)
             saveAppMetaOutput_r = o
 
 
@@ -1101,10 +1107,11 @@ Veel succes en werkplezier toegewenst!
             Input('newAppToelichting', 'value'),
             Input('newAppDeleted','value'),
             Input('newAppSSO','value'),
+            Input('newAppUrlInstructie', 'value'), 
         ]
     )
 
-    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO):
+    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO, newAppUrlInstructie):
         saveNewAppOutput_r = no_update
         saveNewAppBtn_r = 0
 
@@ -1119,7 +1126,7 @@ Veel succes en werkplezier toegewenst!
 
 
         if saveNewApp > 0:
-            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO)
+            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO, url_instructie=newAppUrlInstructie)
             saveNewAppOutput_r = o
 
         return [

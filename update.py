@@ -54,3 +54,18 @@ def update13():
     except Error as e:
         print(e)
     updateVersion(1.3)    
+
+
+def update20():
+    print('Update naar v2.0 draaien')
+    from database import create_connection, updateVersion
+    con = create_connection()
+    sql = """ALTER TABLE rtapps ADD url_instructie text;"""     
+    try:
+        c = con.cursor()
+        c.execute('pragma foreign_keys = ON;')
+        c.execute(sql)
+        con.commit()
+    except Error as e:
+        print(e)
+    updateVersion(2.0)        
