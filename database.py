@@ -191,7 +191,7 @@ def addFunction(function, sts_rec=1):
         print(e)
         return e
 
-def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = ''):
+def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instructie = ''):
     import uuid 
     if toelichting == None:
         toelichting = ''
@@ -210,7 +210,8 @@ def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = ''):
             str(sts_rec) + "','"+\
             toelichting +"','"+\
             url+"','"+\
-            sso+"');"
+            sso+"','"+\
+            url_instructie+"');"
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         conn.commit()
@@ -321,7 +322,7 @@ def addUser(voornaam, voorvoegsel, achternaam, email, aduser, topdesk_in, topdes
         return e
 
 
-def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = ''):
+def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '', url_instructie = ''):
     if sso in [[],'']:
         sso = '9'
     else:
@@ -352,6 +353,7 @@ def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '')
                 ", toelichting = " + d(toelichting) +\
                 ", url = " + d(url) +\
                 ", sso = " + sso +\
+                ", url_instructie = " + d(url_instructie) +\
                 " where id_app = " + d(id_app) + ";"
 
     conn = create_connection()

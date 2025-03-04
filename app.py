@@ -49,6 +49,12 @@ try:
         update13()       
     else:
         pass       
+    if version < 2.0:
+        print('Outdated versie. Update draaien.')
+        from update import update20
+        update20()       
+    else:
+        pass         
 
 except:
     print('Kon versie niet checken! Aborted..')
