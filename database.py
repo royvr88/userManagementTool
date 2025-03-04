@@ -404,8 +404,9 @@ def changeUserMeta(id_user, voornaam, voorvoegsels, achternaam, email, aduser, t
                                     ",dd_begin = " + d(dd_begin) +\
                                         ",dd_eind = " + d(dd_eind) +\
                                             ", id_manager = " + d(id_manager) +\
-                                                ", sts_rec =" + d(sts_rec) +\
-                                                    " where id_user = " + d(id_user) +";"
+                                                ", toelichting = " + d(toelichting) +\
+                                                    ", sts_rec =" + d(sts_rec) +\
+                                                        " where id_user = " + d(id_user) +";"
 
 
     conn = create_connection()
