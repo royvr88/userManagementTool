@@ -1110,10 +1110,11 @@ Veel succes en werkplezier toegewenst!
             Input('newAppDeleted','value'),
             Input('newAppSSO','value'),
             Input('newAppUrlInstructie', 'value'), 
+            Input('newAppUrl', 'value'),
         ]
     )
 
-    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO, newAppUrlInstructie):
+    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO, newAppUrlInstructie, newAppUrl):
         saveNewAppOutput_r = no_update
         saveNewAppBtn_r = 0
 
@@ -1128,7 +1129,7 @@ Veel succes en werkplezier toegewenst!
 
 
         if saveNewApp > 0:
-            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO, url_instructie=newAppUrlInstructie)
+            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO, url_instructie=newAppUrlInstructie, url=newAppUrl)
             saveNewAppOutput_r = o
 
         return [

@@ -201,6 +201,8 @@ def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instruc
         sso = '9'
     else:
         sso = '1'
+    if url_instructie == None:
+        url_instructie = ''
     try:
         conn = create_connection()
         c = conn.cursor()
