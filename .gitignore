@@ -17,6 +17,7 @@ test*
 
 *.conf
 settings.json
+users.json
 
 # excels uitsluiten
 *.xlsx
