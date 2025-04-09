@@ -13,6 +13,8 @@ import dash_bootstrap_components as dbc
 
 from flask import Flask, redirect, request
 from flask_login import LoginManager, login_user, login_required, logout_user, UserMixin, current_user
+from users import check_user_credentials
+from flask import render_template
 
 # --- Versiecheck ---
 try:
@@ -34,7 +36,7 @@ except Exception as e:
 
 # --- Flask/Dash Setup ---
 server = Flask(__name__)
-server.secret_key = 'some-secret-key'
+server.secret_key = get_credentials('flask_secret_key', 'main')['password']
 app = dash.Dash(__name__, server=server,
                 external_stylesheets=[dbc.themes.SLATE],
                 external_scripts=['https://cdn.plot.ly/plotly-locale-nl-latest.js'])
@@ -58,26 +60,43 @@ def load_user(user_id):
 
 # --- Routes ---
 @server.route('/login', methods=['GET', 'POST'])
+# def login():
+#     if request.method == 'POST':
+#         username = request.form['username']
+#         password = request.form['password']
+#         creds = get_credentials('userManagementTool')
+
+#         if check_user_credentials(username, password):
+#             user = User(username)
+#             login_user(user)
+#             return redirect('/')
+#         else:
+#             return 'Invalid credentials. <a href="/login">Try again</a>'
+
+#     return '''
+#         <form action="" method="post">
+#             <input type="text" name="username" placeholder="Username"/><br>
+#             <input type="password" name="password" placeholder="Password"/><br>
+#             <input type="submit" value="Login"/>
+#         </form>
+#     '''
+
 def login():
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
         creds = get_credentials('userManagementTool')
 
-        if username == creds['username'] and password == creds['password']:
+        if check_user_credentials(username, password):
             user = User(username)
             login_user(user)
             return redirect('/')
         else:
-            return 'Invalid credentials. <a href="/login">Try again</a>'
+            error_message = 'Invalid credentials. Please try again.'
+            return render_template('login.html', error=error_message)
 
-    return '''
-        <form action="" method="post">
-            <input type="text" name="username" placeholder="Username"/><br>
-            <input type="password" name="password" placeholder="Password"/><br>
-            <input type="submit" value="Login"/>
-        </form>
-    '''
+    return render_template('login.html')
+
 
 @server.route('/logout')
 @login_required
@@ -112,7 +131,7 @@ try:
         #     app,
         #     VALID_USERNAME_PASSWORD_PAIRS)
 except:
-    import keyring, dash_auth
+    import dash_auth
 
     username = creds['username']
     password = creds['password']

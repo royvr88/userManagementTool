@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #2a2d32;
+      color: #f0f0f0;
+      height: 100vh;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding-top: 100px;
+    }
+
+    .card {
+      background-color: #3a3f45;
+      border: 1px solid #222;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-control {
+      background-color: #2a2d32;
+      border: 1px solid #444;
+      color: #f0f0f0;
+    }
+
+    .form-control:focus {
+      background-color: #343a40;
+      color: #fff;
+      border-color: #5ea4f3;
+      box-shadow: 0 0 0 0.2rem rgba(94, 164, 243, 0.3);
+    }
+    .form-control::placeholder {
+    color: #bbbbbb; /* helderder grijs */
+    opacity: 1; /* zorg dat het niet half-transparant is */
+    }
+    .btn-primary {
+      background-color: #4da3ff;
+      border-color: #4da3ff;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1f7be0;
+      border-color: #1f7be0;
+    }
+
+    .logo {
+      max-width: 150px;
+      margin-bottom: 20px;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      color: #ffffff;
+    }
+
+    .text-muted {
+      color: #bbbbbb !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container login-container">
+    <div class="text-center mb-4">
+      <img src="/assets/logo_prod.png" alt="Company Logo" class="logo">
+      <h2>Gebruikersbeheertool</h2>
+      <p class="text-muted">Log in om door te gaan</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-4">
+        {% if error %}
+        <div class="error-message">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="" method="post">
+          <div class="mb-3">
+            <label for="username" class="form-label">Gebruikersnaam</label>
+            <input type="text" class="form-control" id="username" name="username" placeholder="Gebruikersnaam" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Wachtwoord</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="Wachtwoord..." required>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center mt-3 text-muted">
+      <small>© 2025 Noordoostpolder</small>
+    </div>
+  </div>
+</body>
+</html>
