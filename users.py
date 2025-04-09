@@ -26,7 +26,7 @@ def create_users_json():
 def add_user(username, password):
     """Add a user to the users.json file."""
     # Read the base64 encoded users data
-    with open(users_file, 'r') as f:
+    with open('users.json', 'r') as f:
         encoded_users_json = f.read()
 
     # Decode the base64 data
@@ -57,7 +57,6 @@ def add_user(username, password):
     print(f'User {username} added successfully.')
 
 
-
 def check_user_credentials(username, password):
     """Check if the username and password combination exists in users.json."""
     if not os.path.exists(users_file):
@@ -73,4 +72,8 @@ def check_user_credentials(username, password):
         print("Failed to decode or read users.json:", e)
         return False
 
-    return (username, password) in users_data
+    for user_entry in users_data:
+        if user_entry[0] == username and user_entry[1] == password:
+            return True
+
+    return False
