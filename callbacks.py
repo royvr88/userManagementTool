@@ -1057,12 +1057,13 @@ Veel succes en werkplezier toegewenst!
             Input('changeAppUrl','value'),
             Input('appSSO','value'),
             Input('appUrlInstructie','value'),
+            Input('changeAppCluster','value'),
 
 
         ]
     )
 
-    def fu(saveAppMetaBtn, appDeleted, changeAppName, chosenApp, resetSaveAppOutputTimer, disabled, changeAppToelichting, changeAppUrl, appSSO, appUrlInstructie,):
+    def fu(saveAppMetaBtn, appDeleted, changeAppName, chosenApp, resetSaveAppOutputTimer, disabled, changeAppToelichting, changeAppUrl, appSSO, appUrlInstructie,changeAppCluster):
         saveAppMetaOutput_r = no_update 
         saveAppMetaBtn_r = 0
         resetSaveAppOutputTimerDisabled_r = no_update
@@ -1071,10 +1072,12 @@ Veel succes en werkplezier toegewenst!
 
 
         if saveAppMetaBtn > 0:
+            if changeAppCluster == None:
+                changeAppCluster = ''
 
             resetSaveAppOutputTimerDisabled_r = False
             
-            o = changeAppMeta(chosenApp, changeAppName, appDeleted, toelichting = changeAppToelichting, url = changeAppUrl, sso = appSSO, url_instructie=appUrlInstructie)
+            o = changeAppMeta(chosenApp, changeAppName, appDeleted, toelichting = changeAppToelichting, url = changeAppUrl, sso = appSSO, url_instructie=appUrlInstructie, cluster = changeAppCluster)
             saveAppMetaOutput_r = o
 
 
@@ -1111,13 +1114,15 @@ Veel succes en werkplezier toegewenst!
             Input('newAppSSO','value'),
             Input('newAppUrlInstructie', 'value'), 
             Input('newAppUrl', 'value'),
+            Input('newAppCluster', 'value'),
         ]
     )
 
-    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO, newAppUrlInstructie, newAppUrl):
+    def nieuweApp(saveNewApp, appName, newAppToelichting, appDeleted, appSSO, newAppUrlInstructie, newAppUrl, newAppCluster):
         saveNewAppOutput_r = no_update
         saveNewAppBtn_r = 0
-
+        if newAppCluster == None:
+            newAppCluster = ''
         if appDeleted == []:
             appDeleted = 1
         elif appDeleted == ['Verwijderd']:
@@ -1129,7 +1134,7 @@ Veel succes en werkplezier toegewenst!
 
 
         if saveNewApp > 0:
-            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO, url_instructie=newAppUrlInstructie, url=newAppUrl)
+            o = addApp(appName, sts_rec=appDeleted, toelichting = newAppToelichting, sso = appSSO, url_instructie=newAppUrlInstructie, url=newAppUrl, cluster = newAppCluster)
             saveNewAppOutput_r = o
 
         return [
@@ -1203,13 +1208,16 @@ Veel succes en werkplezier toegewenst!
             Input('saveNewFunctionBtn', 'n_clicks'),
             Input('newFunctionName','value'),
             Input('newFunctionDeleted','value'),
+            Input('newFunctionCluster','value'),
         ]
     )
 
-    def nieuweFunctie(saveNewFunction, functionName, functionDeleted):
+    def nieuweFunctie(saveNewFunction, functionName, functionDeleted, functionCluster):
         saveNewFunctionOutput_r = no_update
         saveNewFunctionBtn_r = 0
 
+        if functionCluster == None:
+            functionCluster = ''
         if functionDeleted == []:
             functionDeleted = 1
         elif functionDeleted == ['Verwijderd']:
@@ -1221,7 +1229,7 @@ Veel succes en werkplezier toegewenst!
 
 
         if saveNewFunction > 0:
-            o = addFunction(functionName, sts_rec=functionDeleted)
+            o = addFunction(functionName, sts_rec=functionDeleted, cluster = functionCluster)
             saveNewFunctionOutput_r = o
 
         return [
@@ -1241,18 +1249,20 @@ Veel succes en werkplezier toegewenst!
             Input('functionDeleted','value'),
             Input('changeFunctionName','value'),
             Input('chosenFunction_tbv_saveMeta','data'),
+            Input('changeFunctionCluster','value'),
         ]
     )
 
-    def fu(saveFunctionMetaBtn, functionDeleted, changeFunctionName, chosenFunction):
+    def fu(saveFunctionMetaBtn, functionDeleted, changeFunctionName, chosenFunction, functionCluster):
         saveFunctionMetaOutput_r = no_update 
         saveFunctionMetaBtn_r = 0
 
 
 
         if saveFunctionMetaBtn > 0:
-
-            o = changeFunctionMeta(chosenFunction, changeFunctionName, functionDeleted)
+            if functionCluster == None:
+                functionCluster = ''
+            o = changeFunctionMeta(chosenFunction, changeFunctionName, functionDeleted, cluster = functionCluster)
             saveFunctionMetaOutput_r = o
 
 

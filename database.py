@@ -103,7 +103,7 @@ def addFunctionToUser(id_function, id_user, dd_begin, dd_eind = '', sts_rec = 1,
         print('Functie niet gekozen. Er gebeurt niets.')
         return 'Functie niet gekozen. Er gebeurt niets.'
 
-def changeFunctionMeta(id_function, name_function, sts_rec):
+def changeFunctionMeta(id_function, name_function, sts_rec, cluster):
     def d(gegeven):
 
         if type(gegeven) == list:
@@ -124,10 +124,11 @@ def changeFunctionMeta(id_function, name_function, sts_rec):
             return "'"+gegeven+"'"
 
 
-    sql = "UPDATE rtfunctions SET "+\
-        "function = "+ d(name_function) +\
-            ", sts_rec = " + d(sts_rec) +\
-                " where id_function = " + d(id_function) + ";"
+    sql = f"""UPDATE RTFUNCTIONS SET function = {d(name_function)}, sts_rec= {d(sts_rec)}, cluster = {d(cluster)} where id_function = {d(id_function)};"""
+    # sql = "UPDATE rtfunctions SET "+\
+    #     "function = "+ d(name_function) +\
+    #         ", sts_rec = " + d(sts_rec) +\
+    #             " where id_function = " + d(id_function) + ";"
 
     conn = create_connection()
     try:
@@ -172,16 +173,18 @@ def changeFunctionMatrix(id_function, listApps):
         print(e)
         return e
 
-def addFunction(function, sts_rec=1):
+def addFunction(function, sts_rec=1, cluster = ''):
     import uuid 
-
+    if cluster == None:
+        cluster = ''
     try:
         conn = create_connection()
         c = conn.cursor()
-        sql = "INSERT INTO rtfunctions values ('"+\
-            str(uuid.uuid4())+"','"+\
-            function+"','"+\
-            str(sts_rec)+"');"
+        sql = f"""INSERT INTO rtfunctions values ('{str(uuid.uuid4())}', '{function}', '{str(sts_rec)}', '{cluster}');"""
+        # sql = "INSERT INTO rtfunctions values ('"+\
+        #     str(uuid.uuid4())+"','"+\
+        #     function+"','"+\
+        #     str(sts_rec)+"');"
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         conn.commit()    
@@ -191,7 +194,7 @@ def addFunction(function, sts_rec=1):
         print(e)
         return e
 
-def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instructie = ''):
+def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instructie = '', cluster = ''):
     import uuid 
     if toelichting == None:
         toelichting = ''
@@ -203,17 +206,20 @@ def addApp(name_app,sts_rec=1, toelichting = '', url = '', sso = '', url_instruc
         sso = '1'
     if url_instructie == None:
         url_instructie = ''
+    if cluster == None:
+        cluster = ''
     try:
         conn = create_connection()
         c = conn.cursor()
-        sql = "INSERT INTO rtapps values ('"+\
-            str(uuid.uuid4())+"','"+\
-            name_app +"','"+\
-            str(sts_rec) + "','"+\
-            toelichting +"','"+\
-            url+"','"+\
-            sso+"','"+\
-            url_instructie+"');"
+        sql = f"""INSERT INTO rtapps values ('{str(uuid.uuid4())}', '{name_app}', {str(sts_rec)}, '{toelichting}', '{url}', '{sso}', '{url_instructie}', '{cluster}');"""
+        # sql = "INSERT INTO rtapps values ('"+\
+        #     str(uuid.uuid4())+"','"+\
+        #     name_app +"','"+\
+        #     str(sts_rec) + "','"+\
+        #     toelichting +"','"+\
+        #     url+"','"+\
+        #     sso+"','"+\
+        #     url_instructie+"');"
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         conn.commit()
@@ -324,11 +330,13 @@ def addUser(voornaam, voorvoegsel, achternaam, email, aduser, topdesk_in, topdes
         return e
 
 
-def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '', url_instructie = ''):
+def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '', url_instructie = '', cluster = ''):
     if sso in [[],'']:
         sso = '9'
     else:
         sso = '1'
+    if cluster == None:
+        cluster = ''
     def d(gegeven):
 
         if type(gegeven) == list:
@@ -348,15 +356,15 @@ def changeAppMeta(id_app, name_app, sts_rec, toelichting='', url = '', sso = '',
         else:
             return "'"+gegeven+"'"
 
-
-    sql = "UPDATE rtapps SET "+\
-        "name_app = "+ d(name_app) +\
-            ", sts_rec = " + d(sts_rec) +\
-                ", toelichting = " + d(toelichting) +\
-                ", url = " + d(url) +\
-                ", sso = " + sso +\
-                ", url_instructie = " + d(url_instructie) +\
-                " where id_app = " + d(id_app) + ";"
+    sql = f"""UPDATE rtapps SET name_app = {d(name_app)}, sts_rec = {d(sts_rec)}, toelichting = {d(toelichting)}, url = {d(url)}, sso = {d(sso)}, url_instructie = {d(url_instructie)}, cluster = {d(cluster)} where id_app = {d(id_app)};"""
+    # sql = "UPDATE rtapps SET "+\
+    #     "name_app = "+ d(name_app) +\
+    #         ", sts_rec = " + d(sts_rec) +\
+    #             ", toelichting = " + d(toelichting) +\
+    #             ", url = " + d(url) +\
+    #             ", sso = " + sso +\
+    #             ", url_instructie = " + d(url_instructie) +\
+    #             " where id_app = " + d(id_app) + ";"
 
     conn = create_connection()
     try:
