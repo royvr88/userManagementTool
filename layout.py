@@ -906,7 +906,26 @@ def mainLayout():
                                                 ]
                                             ),
                                         ]
-                                    ),                                                         
+                                    ),                
+                                    html.Div(
+                                        children = [
+                                            html.Div(
+                                                style = {'display':'inline-block','width': '10%'},
+                                                children = ['Cluster']
+
+
+                                            ),
+                                            html.Div(
+                                                style = {'display':'inline-block'},
+                                                children = [
+                                                    dcc.Input(
+                                                        style = {'width':'400px'},
+                                                        id='newAppCluster'
+                                                    )
+                                                ]
+                                            ),
+                                        ]
+                                    ),                                                                               
                                     html.Button(
                                         'Annuleren',
                                         id = 'cancelNewAppBtn',
@@ -1037,7 +1056,26 @@ def mainLayout():
                                                 ]
                                             ),
                                         ]
-                                    ),                                                                        
+                                    ),         
+                                    html.Div(
+                                        children = [
+                                            html.Div(
+                                                style = {'display':'inline-block','width': '10%'},
+                                                children = ['Cluster']
+
+
+                                            ),
+                                            html.Div(
+                                                style = {'display':'inline-block'},
+                                                children = [
+                                                    dcc.Input(
+                                                        style = {'width':'400px'},
+                                                        id='changeAppCluster'
+                                                    )
+                                                ]
+                                            ),
+                                        ]
+                                    ),                                                                                                      
                                     html.Button(
                                         'Wijzigingen opslaan',
                                         id = 'saveAppMetaBtn',
@@ -1207,7 +1245,23 @@ def mainLayout():
                                                     )
                                                 ]
                                             ),
-
+                                            html.Div(
+                                                children = [
+                                                    html.Div(
+                                                        style = {'display':'inline-block', 'width':'10%'},
+                                                        children = ['Cluster']
+                                                    ),
+                                                    html.Div(
+                                                        style = {'display':'inline-block'},
+                                                        children = [
+                                                            dcc.Input(
+                                                                style = {'width':'400px'},
+                                                                id='newFunctionCluster'
+                                                            )
+                                                        ]                                                                
+                                                    )
+                                                ]
+                                            ),
 
                                             html.Button(
                                                 'Annuleren',
@@ -1270,6 +1324,23 @@ def mainLayout():
                                                     ),                                                    
                                                 ]
                                             ),
+                                            html.Div(
+                                                children = [
+                                                    html.Div(
+                                                        style = {'display':'inline-block','width': '10%'},
+                                                        children = ['Cluster']                                                        
+                                                    ),
+                                                    html.Div(
+                                                        style = {'display':'inline-block'},
+                                                        children = [
+                                                            dcc.Input(
+                                                                style = {'width':'400px'},
+                                                                id='changeFunctionCluster'
+                                                            )
+                                                        ]
+                                                    ),                                                    
+                                                ]
+                                            ),                                            
                                             html.Button(
                                                 'Wijzigingen opslaan',
                                                 id = 'saveFunctionMetaBtn',
