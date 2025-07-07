@@ -24,6 +24,7 @@ try:
         (1.2, 'update12'),
         (1.3, 'update13'),
         (2.0, 'update20'),
+        (2.1, 'update21'),
     ]:
         v = latestVersion()
         version = v[0]

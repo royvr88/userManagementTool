@@ -36,7 +36,7 @@ def update12():
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         con.commit()
-    except Error as e:
+    except Exception as e:
         print(e)
     updateVersion(1.2)
 
@@ -51,7 +51,7 @@ def update13():
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         con.commit()
-    except Error as e:
+    except Exception as e:
         print(e)
     updateVersion(1.3)    
 
@@ -66,6 +66,24 @@ def update20():
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         con.commit()
-    except Error as e:
+    except Exception as e:
         print(e)
     updateVersion(2.0)        
+
+def update21():
+    print('Update naar v2.1 draaien')
+    from database import create_connection, updateVersion
+    con = create_connection()
+    sqlApps = """ALTER TABLE rtapps ADD cluster text;"""     
+    sqlUsers = """ALTER TABLE users ADD cluster text;"""     
+    try:
+        c = con.cursor()
+        c.execute('pragma foreign_keys = ON;')
+        c.execute(sqlApps)
+        c.execute(sqlUsers)
+        con.commit()
+        updateVersion(2.1)
+    except Exception as e:
+        con.rollback()
+        print(e)
+    
