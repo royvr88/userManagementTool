@@ -24,6 +24,7 @@ try:
         (1.2, 'update12'),
         (1.3, 'update13'),
         (2.0, 'update20'),
+        (2.1, 'update21'),
     ]:
         v = latestVersion()
         version = v[0]
@@ -60,26 +61,7 @@ def load_user(user_id):
 
 # --- Routes ---
 @server.route('/login', methods=['GET', 'POST'])
-# def login():
-#     if request.method == 'POST':
-#         username = request.form['username']
-#         password = request.form['password']
-#         creds = get_credentials('userManagementTool')
 
-#         if check_user_credentials(username, password):
-#             user = User(username)
-#             login_user(user)
-#             return redirect('/')
-#         else:
-#             return 'Invalid credentials. <a href="/login">Try again</a>'
-
-#     return '''
-#         <form action="" method="post">
-#             <input type="text" name="username" placeholder="Username"/><br>
-#             <input type="password" name="password" placeholder="Password"/><br>
-#             <input type="submit" value="Login"/>
-#         </form>
-#     '''
 
 def login():
     if request.method == 'POST':
@@ -137,10 +119,7 @@ except:
     password = creds['password']
     VALID_USERNAME_PASSWORD_PAIRS = {username: password}
     debug = False 
-    # auth = dash_auth.BasicAuth(
-    #     app,
-    #     VALID_USERNAME_PASSWORD_PAIRS)
-    
+
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.load_cert_chain('robotserver.noordoostpolder.nl.crt', 'robotserver.noordoostpolder.nl.key', ssl_passphrase)
 
