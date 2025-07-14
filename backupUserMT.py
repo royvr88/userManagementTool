@@ -37,4 +37,9 @@ for i in tables:
             t['dd_eind'] = t['dd_eind'].astype(str)
         except:
             pass
+    # workaround voor toevoegen een 'lege' column aan database (anders fout over length(NaN) in SQLAlchemy)
+    only_nan_cols = t.columns[t.isna().all()]
+
+    # Eerste cel van die columns naar een lege string zetten
+    t.loc[t.index[0], only_nan_cols] = " "        
     write_to_DB(dest, 'CREF', t, ifexists='replace')

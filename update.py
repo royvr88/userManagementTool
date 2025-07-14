@@ -75,13 +75,11 @@ def update21():
     from database import create_connection, updateVersion
     con = create_connection()
     sqlApps = """ALTER TABLE rtapps ADD cluster text;"""     
-    sqlUsers = """ALTER TABLE users ADD cluster text;"""     
     sqlFunctions = """ALTER TABLE rtfunctions ADD cluster text;""" 
     try:
         c = con.cursor()
         c.execute('pragma foreign_keys = ON;')
         c.execute(sqlApps)
-        c.execute(sqlUsers)
         c.execute(sqlFunctions)
         con.commit()
         updateVersion(2.1)
