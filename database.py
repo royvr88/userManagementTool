@@ -318,7 +318,7 @@ def addUser(voornaam, voorvoegsel, achternaam, email, aduser, topdesk_in, topdes
             d(dd_begin)+","+\
             d(dd_eind)+","+\
             d(sts_rec)+","+\
-            d(toelichting)+");"
+            d(toelichting)+", null);"
         c.execute('pragma foreign_keys = ON;')
         c.execute(sql)
         conn.commit()
